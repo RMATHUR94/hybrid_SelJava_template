@@ -1,0 +1,56 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+    =============================================
+    Master TestNG Suite - Hybrid Framework
+    Run: mvn test -Dbrowser=chrome -Denv=qa
+    =============================================
+-->
+<suite name="HybridFrameworkSuite" parallel="tests" thread-count="2" verbose="1">
+
+    <!-- Register Listeners -->
+    <listeners>
+        <listener class-name="com.framework.listeners.TestListener"/>
+    </listeners>
+
+    <!-- ======================== SMOKE TESTS ======================== -->
+    <test name="Smoke_Chrome">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="env"     value="qa"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.framework.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- ======================== REGRESSION TESTS ======================== -->
+    <test name="Regression_Chrome">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="env"     value="qa"/>
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.framework.tests.LoginTest"/>
+            <class name="com.framework.tests.ProductTest"/>
+        </classes>
+    </test>
+
+    <!-- ======================== CROSS BROWSER ======================== -->
+    <!--
+    <test name="Smoke_Firefox">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="env"     value="qa"/>
+        <classes>
+            <class name="com.framework.tests.LoginTest"/>
+        </classes>
+    </test>
+    -->
+
+</suite>

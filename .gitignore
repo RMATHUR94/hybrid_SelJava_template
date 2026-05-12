@@ -1,0 +1,33 @@
+# =============================================
+# Selenium Hybrid Framework — .gitignore
+# =============================================
+
+# Maven build output
+target/
+*.class
+
+# Test output (generated at runtime — don't commit)
+reports/
+screenshots/
+logs/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.project
+*.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WebDriverManager cache
+.wdm/
+
+# Environment-specific config (override locally)
+# src/test/resources/config/local.properties
+
+# Keep testdata folder but ignore any generated files
+testdata/*.csv
